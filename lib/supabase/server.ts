@@ -2,7 +2,6 @@ import { createServerClient } from '@supabase/ssr'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 
-// Use in Server Components and Route Handlers
 export async function createClient() {
   const cookieStore = await cookies()
   return createServerClient(
@@ -11,7 +10,7 @@ export async function createClient() {
     {
       cookies: {
         getAll() { return cookieStore.getAll() },
-        setAll(cookiesToSet) {
+        setAll(cookiesToSet: { name: string; value: string; options?: any }[]) {
           try {
             cookiesToSet.forEach(({ name, value, options }) =>
               cookieStore.set(name, value, options)
@@ -23,7 +22,6 @@ export async function createClient() {
   )
 }
 
-// Use in API routes that need elevated privileges (e.g. weekly digest, cron)
 export function createAdminSupabase() {
   return createAdminClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
