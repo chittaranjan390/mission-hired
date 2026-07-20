@@ -21,6 +21,7 @@ const NAV = [
   { href: '/habits',      label: 'Daily Habits',         icon: '🌅', section: 'plan', badgeKey: 'habits' },
   { href: '/comm',        label: 'Comm Lab',             icon: '🎙️', section: 'plan', badgeKey: 'drills' },
   { href: '/backlog',     label: 'Backlog',              icon: '⚠️', section: 'plan', badgeKey: 'backlog' },
+  { href: '/review',      label: 'Weekly Review',        icon: '🧭', section: 'plan' },
   { href: '/learn/sf',    label: 'Salesforce Topics',    icon: '☁️', section: 'learn', badgeKey: 'quizSF' },
   { href: '/learn/mc',    label: 'MC Frameworks',        icon: '🧠', section: 'learn', badgeKey: 'quizMC' },
   { href: '/learn/comm',  label: 'Comm Scenarios',       icon: '💬', section: 'learn', badgeKey: 'quizCS' },
